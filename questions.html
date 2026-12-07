@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ဆိုင်ပိုင်ရှင် မေးခွန်းစာရွက်</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a field worker's clipboard sheet: plain, calm, easy to read standing in a shop
+   IDEA   the printed interview card a researcher carries: script, questions, tally
+   PICTURE the question cards themselves, numbered, with the demo step marked in the middle
+   COLOUR white paper, tea-leaf green headings (same as the demo), milk-tea tan for "say this" boxes
+   TYPE   Noto Sans Myanmar 16px+, line-height 1.8; Figtree for numbers; English glosses small and grey
+   LAYOUT one column up to 760px; sections: how to, opening, restaurant, mini-mart, pharmacy, closing, record table */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1712);--ink:light-dark(#15211a,#e6eee8);--mut:light-dark(#56655c,#9fb2a6);--line:light-dark(#dfe6e1,#26352b);--card:light-dark(#f4f7f4,#16241b);--leaf:light-dark(#1d6b44,#4fbf86);--tea:light-dark(#f6ecdf,#2a2116);--teaink:light-dark(#6b4a1e,#e2c08f);--chili:light-dark(#b42318,#ff7a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans Myanmar","Myanmar Text","Padauk",Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,40px) 16px 48px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.4;margin:0 0 4px;font-weight:700}
+h2{font-size:21px;line-height:1.5;margin:36px 0 10px;color:var(--leaf);padding-bottom:6px;border-bottom:2px solid var(--leaf)}
+h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 10px}
+.en{display:block;font:14px/1.5 Figtree,system-ui,sans-serif;color:var(--mut)}
+.lead{color:var(--mut)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}
+.say{background:var(--tea);color:var(--ink);border-radius:14px;padding:14px 16px;margin:10px 0}
+.say b{display:block;color:var(--teaink);font-size:14px}
+ul.tips{margin:6px 0;padding-left:22px}
+ul.tips li{margin:4px 0}
+ol.q{list-style:none;margin:0;padding:0;counter-reset:q}
+ol.q>li{counter-increment:q;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line)}
+ol.q>li::before{content:counter(q);position:absolute;left:0;top:12px;width:32px;height:32px;border-radius:50%;background:var(--card);color:var(--leaf);font:800 15px/32px Figtree,sans-serif;text-align:center}
+ol.q>li.demo{padding-left:0;border:2px dashed var(--leaf);border-radius:14px;padding:12px 14px;margin:12px 0;counter-increment:none}
+ol.q>li.demo::before{display:none}
+.why{display:block;font-size:14px;color:var(--mut);margin-top:2px}
+.yes{border-left:4px solid var(--leaf);background:var(--card);border-radius:0 12px 12px 0;padding:12px 14px;margin:12px 0}
+.rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:baseline}
+.rule b{font:800 16px Figtree,sans-serif;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card);font-weight:600;line-height:1.5}
+td{height:44px}
+td:first-child{width:32px;text-align:right;font-family:Figtree,sans-serif;color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+footer{margin-top:28px;font-size:14px;color:var(--mut)}
+@media print{
+  :root{color-scheme:light}
+  body{font-size:13px;line-height:1.6;background:#fff;color:#000}
+  main{max-width:none;padding:0}
+  .toc,.noprint{display:none}
+  h2{break-after:avoid;margin-top:18px}
+  ol.q>li,.say,.yes{break-inside:avoid}
+  .rec{break-before:page}
+  td{height:34px}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>ဆိုင်ပိုင်ရှင် မေးခွန်းစာရွက်</h1>
+<p class="lead">စားသောက်ဆိုင်၊ မီနီမတ်၊ ဆေးဆိုင် ပိုင်ရှင်များကို တွေ့ဆုံ မေးမြန်းရန်။ ရောင်းဖို့ မဟုတ်ဘဲ သူတို့၏ အခက်အခဲကို နားလည်ဖို့ ဖြစ်သည်။<span class="en">Owner interview sheet for restaurants, mini-marts and pharmacies. The goal is to learn their problems, not to sell.</span></p>
+<ul class="toc noprint">
+  <li><a href="#how">သွားမည့်ပုံ</a></li><li><a href="#open">စကားစ</a></li><li><a href="#rest">စားသောက်ဆိုင်</a></li><li><a href="#mart">မီနီမတ်</a></li><li><a href="#pharm">ဆေးဆိုင်</a></li><li><a href="#close">နိဂုံး</a></li><li><a href="#rec">မှတ်တမ်း</a></li>
+</ul>
+
+<h2 id="how">သွားမည့်ပုံ<span class="en">How to do the visits</span></h2>
+<ul class="tips">
+  <li><b>ပစ်မှတ်</b> - စားသောက်ဆိုင် ၂၀၊ မီနီမတ် ၅၊ ဆေးဆိုင် ၅ (၂၀၂၇ ဇန်နဝါရီ ၅ ရက် မတိုင်မီ)<span class="en">Target: 20 restaurants, 5 mini-marts, 5 pharmacies before 5 Jan 2027.</span></li>
+  <li>ဆိုင်ရှင်နှင့် စကားပြောပါ၊ ဝန်ထမ်းနှင့် မဟုတ်ပါ။ ဆိုင်မအားသော အချိန် (နေ့လယ် ၂ နာရီ မှ ၄ နာရီ) သွားပါ။<span class="en">Talk to the owner, not staff. Go at quiet times, 2–4 pm.</span></li>
+  <li>၁၀ မိနစ်ထက် မပိုပါစေနှင့်။ သူတို့ ပြောတာကို နားထောင်ပါ၊ ငြင်းမနေပါနှင့်။<span class="en">Keep it under 10 minutes. Listen; don't argue.</span></li>
+  <li>"ဘယ်လို ဖြစ်ခဲ့လဲ - နောက်ဆုံး ဖြစ်ခဲ့တုန်းက ပြောပြပါ" လို့ မေးပါ။ "ဖြစ်နိုင်ရင် သုံးမလား" ဆိုတာထက် ပိုမှန်ပါတယ်။<span class="en">Ask about the last time it happened. Real past stories beat "would you use it?"</span></li>
+  <li>ရက်စွဲ၊ စျေးနှုန်း၊ Feature အသစ် ကတိ မပေးပါနှင့်။<span class="en">Don't promise dates, prices or new features.</span></li>
+  <li>ဆိုင်မှ ထွက်ပြီး ချက်ချင်း နောက်ဆုံး စာမျက်နှာ ဇယားတွင် ရေးမှတ်ပါ။<span class="en">Fill in the record table right after you leave each shop.</span></li>
+</ul>
+
+<h2 id="open">စကားစ<span class="en">Opening (say this)</span></h2>
+<div class="say"><b>ပြောရန်</b>မင်္ဂလာပါ။ ကျွန်ုပ်တို့ ဆိုင်တွေအတွက် ဖုန်း App လေးတစ်ခု လုပ်နေပါတယ်။ ဒီနေ့ ဘာမှ ရောင်းဖို့ မလာပါဘူး - ဆိုင်ပိုင်ရှင်တွေရဲ့ အခက်အခဲကို နားလည်ချင်လို့ပါ။ ၁၀ မိနစ်လောက် မေးခွင့်ရနိုင်မလား ခင်ဗျာ/ရှင်။<span class="en">Hello. We're making a small phone app for shops. We're not here to sell anything today; we want to understand owners' problems. Could I ask you a few questions for about 10 minutes?</span></div>
+
+<h2 id="rest">စားသောက်ဆိုင် / လက်ဖက်ရည်ဆိုင်<span class="en">Restaurants and tea shops</span></h2>
+<ol class="q">
+  <li>ဆိုင်မှာ စားပွဲ ဘယ်နှလုံး ရှိပါသလဲ။ ဝန်ထမ်း ဘယ်နှယောက် ရှိပါသလဲ။<span class="en">How many tables and staff do you have?</span></li>
+  <li>အခု အော်ဒါကို ဘယ်လို မှာကြပါသလဲ။ (ပါးစပ်နဲ့ ပြော / စာရွက်ပေါ် ရေး / စက်)<span class="en">How are orders taken today? (spoken / written on paper / a machine)</span></li>
+  <li>လူအများဆုံး အချိန်မှာ ဘာပြဿနာ အများဆုံး ဖြစ်ပါသလဲ။ နောက်ဆုံး ဖြစ်ခဲ့တုန်းက ပြောပြပါ။<span class="en">At the busiest time, what goes wrong most? Tell me about the last time.</span><span class="why">နားထောင်ရန် - အော်ဒါ မှား၊ ကျန်ခဲ့၊ နောက်ကျ၊ ဝန်ထမ်း မလောက်</span></li>
+  <li>ငွေရှင်းတဲ့အခါ ငွေ မကိုက်တာ၊ ပျောက်တာ ကြုံဖူးပါသလား။<span class="en">At payment, have you had money that doesn't add up, or goes missing?</span></li>
+  <li>ဒီနေ့ ဘယ်လောက် ရောင်းရလဲ၊ ဘာ အရောင်းရဆုံးလဲ - ဘယ်လို သိပါသလဲ။<span class="en">How do you know today's sales and your best-selling dish?</span></li>
+  <li>ဆိုင်အတွက် App သို့မဟုတ် ဆော့ဖ်ဝဲ တစ်ခုခု သုံးဖူးပါသလား။ ဘာကြောင့် ရပ်လိုက်ပါသလဲ။<span class="en">Have you used any app or software for the shop? Why did you stop?</span></li>
+  <li class="demo"><b>နမူနာ ပြပါ (၂ မိနစ်)</b> - ဖုန်းကို ဆိုင်ရှင် လက်ထဲ ပေးပြီး ဟင်းတစ်ပွဲ မှာခိုင်းပါ။ "ပို့မည်" နှိပ်ပြီး "ဆိုင် မျက်နှာပြင်" တွင် အော်ဒါ ရောက်လာတာ ပြပါ။ ပြီးရင် "ယနေ့" နှင့် "မီနူး" ကို ပြပါ။<span class="en">Show the demo (2 min): hand them your phone, let them order a dish, press send, show it arriving on the restaurant screen, then show Today and Menu.</span></li>
+  <li>ဒါက သင့်ဆိုင်အတွက် အသုံးဝင်မလား။ ဘာ လိုအပ်သေးပါသလဲ။<span class="en">Would this help your shop? What is missing?</span></li>
+  <li>တစ်လ ၃၀,၀၀၀ ကျပ် ဆိုရင် နောက်လကစပြီး သုံးမလား။<span class="en">If it cost 30,000 Ks a month, would you start next month?</span><span class="why">ဈေးကြီးတယ်ဆိုရင် - "ဘယ်လောက်ဆိုရင် သင့်တော်မလဲ" လို့ မေးပါ။</span></li>
+  <li><b>"သုံးမယ်" ဆိုရင်</b> - မီနူး ဓာတ်ပုံ ပေးနိုင်မလား။ ဖုန်းနံပါတ် ပေးနိုင်မလား။ ၂ ပတ် အခမဲ့ စမ်းသုံးမလား။<span class="en">If yes: can I photograph your menu? Can I have your phone number? Would you try it free for 2 weeks?</span></li>
+</ol>
+<div class="yes"><b>"Yes" ဟု ရေတွက်ရမည့်အခါ</b> - မီနူးနှင့် ဖုန်းနံပါတ် ပေးလျှင်၊ သို့မဟုတ် အခမဲ့ စမ်းသုံးရန် သဘောတူလျှင်သာ။ "ကောင်းတယ်" ဆိုရုံ မရေတွက်ပါ။<span class="en">Count a "yes" only if they give their menu and phone number, or agree to a free trial. "Nice idea" doesn't count.</span></div>
+
+<h2 id="mart">မီနီမတ် / ကုန်စုံဆိုင်<span class="en">Mini-marts and grocery shops</span></h2>
+<ol class="q">
+  <li>ကုန်ပစ္စည်း ဘယ်နှမျိုးလောက် ရောင်းပါသလဲ။ ဝန်ထမ်း ဘယ်နှယောက် ရှိပါသလဲ။<span class="en">About how many products do you sell? How many staff?</span></li>
+  <li>ကုန်ပြတ်နေတာကို ဘယ်လို သိပါသလဲ။ ကုန်ကို ဘယ်လို ပြန်မှာပါသလဲ။<span class="en">How do you know when something runs out? How do you reorder?</span></li>
+  <li>အကြွေးစာအုပ် ရှိပါသလား။ အကြွေး ပြန်တောင်းရတာ ခက်ပါသလား။<span class="en">Do you keep a credit book? Is it hard to collect what customers owe?</span></li>
+  <li>ကုန်နဲ့ ငွေကိစ္စမှာ အကြီးဆုံး ခေါင်းကိုက်တာ ဘာပါလဲ။ နောက်ဆုံး ဖြစ်ခဲ့တုန်းက ပြောပြပါ။<span class="en">What's your biggest headache with stock or money? Tell me about the last time.</span></li>
+  <li>အဲဒါကို ဖုန်း App က ဖြေရှင်းပေးနိုင်ရင် တစ်လ ဘယ်လောက်ထိ ပေးမလဲ။<span class="en">If a phone app solved that, how much would you pay a month?</span></li>
+</ol>
+
+<h2 id="pharm">ဆေးဆိုင်<span class="en">Pharmacies</span></h2>
+<ol class="q">
+  <li>ဆေး ဘယ်နှမျိုးလောက် ရှိပါသလဲ။ ဆေးစာရင်း (stock) ကို ဘယ်လို မှတ်ပါသလဲ။<span class="en">About how many medicines do you stock? How do you keep track of stock?</span></li>
+  <li>သက်တမ်းကုန်ခါနီး ဆေးကို ဘယ်လို စစ်ပါသလဲ။<span class="en">How do you check which medicines are close to expiry?</span></li>
+  <li>သက်တမ်းကုန်လို့ လွှင့်ပစ်ရတဲ့ ဆေး တစ်လ ဘယ်လောက်တန်ဖိုး ရှိပါသလဲ။<span class="en">How much expired medicine do you throw away in a month, in money?</span></li>
+  <li>ကုန်နဲ့ ငွေကိစ္စမှာ အကြီးဆုံး ခေါင်းကိုက်တာ ဘာပါလဲ။<span class="en">What's your biggest headache with stock or money?</span></li>
+  <li>အဲဒါကို ဖုန်း App က ဖြေရှင်းပေးနိုင်ရင် တစ်လ ဘယ်လောက်ထိ ပေးမလဲ။<span class="en">If a phone app solved that, how much would you pay a month?</span></li>
+</ol>
+
+<h2 id="close">နိဂုံး<span class="en">Closing (say this)</span></h2>
+<div class="say"><b>ပြောရန်</b>အချိန်ပေးလို့ ကျေးဇူးတင်ပါတယ်။ App အဆင်သင့် ဖြစ်ရင် ပထမဆုံး ပြချင်ပါတယ်။ ဖုန်းနံပါတ် ပေးထားနိုင်မလား။ ဒီလို ပြဿနာ ရှိတဲ့ တခြား ဆိုင်ရှင် သိရင်လည်း ညွှန်းပေးပါဦး။<span class="en">Thank you for your time. When the app is ready I'd like to show you first. Could I have your phone number? If you know another owner with the same problem, please introduce me.</span></div>
+
+<h2 id="decide">ဇန်နဝါရီ ၅ ရက် ဆုံးဖြတ်ချက်<span class="en">Decision on 5 Jan 2027 (restaurants)</span></h2>
+<div class="rule">
+  <b>5+</b><span>"Yes" ၅ ဆိုင်နှင့် အထက် - ထိုဆိုင်များအတွက် ပထမ ဗားရှင်း တည်ဆောက်မည်။<span class="en">Build a small first version for those shops.</span></span>
+  <b>2–4</b><span>ဈေး၊ Feature သို့မဟုတ် ဆိုင်အမျိုးအစား ပြောင်းပြီး ထပ်စမ်းမည်။<span class="en">Change the offer and test again.</span></span>
+  <b>0–1</b><span>ရပ်ပြီး Myanmar Property ကိုသာ အာရုံစိုက်မည်။<span class="en">Stop; focus on Myanmar Property.</span></span>
+</div>
+<p class="small" style="margin-top:10px">မီနီမတ်နှင့် ဆေးဆိုင် အဖြေများက ဒုတိယ App ဘာဖြစ်သင့်သလဲ ဆုံးဖြတ်ရန် ဖြစ်သည်။<span class="en">Mini-mart and pharmacy answers decide which app comes second.</span></p>
+
+<h2 id="rec" class="rec">တွေ့ဆုံမှု မှတ်တမ်း<span class="en">Visit record</span></h2>
+<p class="small">အမျိုးအစား - စ = စားသောက်ဆိုင်၊ မ = မီနီမတ်၊ ဆ = ဆေးဆိုင်။ Yes ကော်လံ - ✓ (မီနူး/ဖုန်း သို့မဟုတ် စမ်းသုံးမည်)၊ ? (စဉ်းစားမည်)၊ ✗ (မသုံးပါ)<span class="en">Type: R restaurant, M mini-mart, P pharmacy. Yes column: ✓ real yes, ? maybe, ✗ no.</span></p>
+<div class="scroll">
+<table>
+  <thead><tr><th>#</th><th>ရက်စွဲ<span class="en">Date</span></th><th>ဆိုင်အမည် / မြို့နယ်<span class="en">Shop / township</span></th><th>အမျိုး<span class="en">Type</span></th><th>ဖုန်း<span class="en">Phone</span></th><th>အကြီးဆုံး ပြဿနာ<span class="en">Biggest problem</span></th><th>ပေးမည့်ဈေး<span class="en">Price they'd pay</span></th><th>Yes</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+</div>
+<footer>Myanmar Property · ၂၀၂၆ ဒီဇင်ဘာ။ ဖုန်းဖြင့် ဖတ်နိုင်သည်၊ ပုံနှိပ်နိုင်သည် (browser ၏ Print)။<span class="en">Readable on a phone; print it from your browser's Print menu.</span></footer>
+</main>
+<script>
+{
+  const rows = document.getElementById('rows');
+  rows.innerHTML = Array.from({ length: 30 }, (_, i) => `<tr><td>${i + 1}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('');
+}
+</script>
+</body>
+</html>
