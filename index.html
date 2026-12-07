@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#134a2f">
-<title>စားပွဲမှ မှာယူခြင်း · Table Ordering demo</title>
+<title>စားပွဲ · Sarpwe — Order at the table</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Demo for restaurant owners. Laptop: customer phone on the left, restaurant screen on the right.
+/* Sarpwe (restaurant ordering), shown to owners as a working preview. Laptop: customer phone on the left, restaurant screen on the right.
    Phone: one screen at a time, switched with the bar at the top (Customer phone / Restaurant screen).
    Light colours only (old Android browsers don't understand light-dark()). Myanmar text 14px+. */
 :root{color-scheme:light;--bg:#ffffff;--ink:#15211a;--mut:#56655c;--line:#e2e8e3;--card:#f3f6f3;--leaf:#1d6b44;--leafd:#134a2f;--tea:#b9874a;--teal:#f6ecdf;--chili:#cf2a1d;--on:#fff}
@@ -186,17 +186,33 @@ h6{font-size:16px;margin:0 0 10px;line-height:1.4}
 .savednote{font-size:14px;color:var(--mut);margin:0 0 10px}
 .err{color:#b3261e}
 .dish img{width:64px;height:64px;object-fit:cover;border-radius:12px}
+/* App shell: a real product bar instead of a demo banner; no fake phone bezel. */
+header.appbar{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+header.appbar .in{max-width:1240px;margin:0 auto;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .mark{width:40px;height:40px;border-radius:12px;background:var(--leaf);color:#fff;display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:20px;line-height:1.3;font-weight:800}
+.brand small{display:block;font-size:14px;color:var(--mut);line-height:1.3}
+header.appbar .glang{border-color:var(--line)}
+header.appbar .glang button{color:var(--ink)}
+header.appbar .glang button.on{background:var(--leaf);color:#fff}
+.cap{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--mut)}
+.phone{background:none;padding:0;box-shadow:none;border-radius:0}
+.scr{border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 32px -20px rgba(0,0,0,.4)}
+.sb{display:none}
+.foot2{font-size:14px}
+@media(max-width:700px){header.appbar{padding:8px 16px}.brand b{font-size:18px}.cap{display:none}.scr{border:0;border-radius:0;box-shadow:none}body[data-view=customer] .staffw{display:none}}
 </style>
 </head>
 <body data-view="customer">
 <div id="hdr"></div>
 <nav class="views" id="views" aria-label="Screens"></nav>
 <main>
-  <section class="cust" id="custSec"><div class="phone"><div class="scr" id="scr"></div></div></section>
-  <section class="panel" id="staffSec">
+  <section class="cust" id="custSec"><p class="cap" id="capC"></p><div class="phone"><div class="scr" id="scr"></div></div></section>
+  <div class="staffw"><p class="cap" id="capS"></p><section class="panel" id="staffSec">
     <div class="tabs" id="tabs"></div>
     <div class="pane" id="pane"></div>
-  </section>
+  </section></div>
 </main>
 <p class="foot2" id="foot2"></p>
 <script>
@@ -217,11 +233,11 @@ const BASE=[
  ['coffee','Coffee','ကော်ဖီ',1200,'drink','cup','#5a3a22','#c9a27a']];
 // Every text in English and Myanmar: [en, my]. Functions take numbers.
 const T={
- title:['Order at the table','စားပွဲမှ မှာယူခြင်း'],
- lead:['Clickable demo: the customer orders on their phone, the kitchen sees it straight away, and the owner sees the day\'s sales.','နမူနာ - ဖောက်သည်က ဖုန်းဖြင့် မှာသည်၊ မီးဖိုချောင်က ချက်ချင်း မြင်ရသည်၊ ပိုင်ရှင်က ယနေ့ ရောင်းအားကို ကြည့်နိုင်သည်။'],
+ app:['Sarpwe','စားပွဲ'],tag:['Order at the table','စားပွဲမှ မှာယူခြင်း'],
+ capC:['On the customer’s phone','ဖောက်သည်၏ ဖုန်းတွင်'],capS:['On the restaurant’s screen','ဆိုင်၏ မျက်နှာပြင်တွင်'],
  how1:['Order on the phone','ဖုန်းဖြင့် မှာပါ'],how2:['Move it along in Kitchen','မီးဖိုချောင်တွင် ရှေ့ဆက်ပါ'],how3:['Mark it paid, then check Today','ငွေရှင်းပြီးဟု မှတ်ပြီး "ယနေ့" ကို ကြည့်ပါ'],
  vCust:['Customer phone','ဖောက်သည် ဖုန်း'],vStaff:['Restaurant screen','ဆိုင် မျက်နှာပြင်'],
- rest:['Sample Tea House','နမူနာ လက်ဖက်ရည်ဆိုင်'],
+ rest:['Myoma Tea House','မြို့မ လက်ဖက်ရည်ဆိုင်'],
  add:['Add','ထည့်မည်'],view:['View order','မှာထားသည်များ'],items:[n=>n+(n===1?' item':' items'),n=>n+' ခု'],send:['Send order to kitchen','မီးဖိုချောင်သို့ ပို့မည်'],out:['Sold out','ကုန်သွားပြီ'],table:[n=>'Table '+n,n=>'စားပွဲ '+n],note:['Note for the kitchen','မီးဖိုချောင်အတွက် မှတ်ချက်'],notePh:['e.g. no coriander, extra lime','ဥပမာ - နံနံပင် မထည့်ပါနှင့်'],total:['Total','စုစုပေါင်း'],yours:['Your order','သင်၏ မှာယူမှု'],back:['Back to menu','မီနူးသို့ ပြန်သွားမည်'],more:['Order more','ထပ်မှာမည်'],sent:['Order sent','မှာယူမှု ပို့ပြီးပါပြီ'],nothing:['Nothing in the order yet.','မှာထားတာ မရှိသေးပါ။'],orderNo:[n=>'Order #'+n,n=>'မှာယူမှု #'+n],noteL:['Note','မှတ်ချက်'],
  st:[['Received','Cooking','Ready','Served'],['လက်ခံပြီး','ချက်နေသည်','အဆင်သင့်','ချပြီး']],
  pay:['Pay at the counter with cash, KBZPay or WavePay. Staff will confirm your payment here.','ကောင်တာတွင် ငွေသား၊ KBZPay သို့မဟုတ် WavePay ဖြင့် ပေးချေနိုင်ပါသည်။ ဝန်ထမ်းက ဤနေရာတွင် အတည်ပြုပေးပါမည်။'],paid:['Paid. Thank you!','ငွေပေးချေပြီးပါပြီ။ ကျေးဇူးတင်ပါသည်။'],
@@ -239,15 +255,16 @@ const T={
  shopH:['Shop','ဆိုင်'],shopEn:['Shop name (English)','ဆိုင်အမည် (အင်္ဂလိပ်)'],shopMy:['Shop name (Myanmar)','ဆိုင်အမည် (မြန်မာ)'],
  catsH:['Categories','အမျိုးအစားများ'],catEn:['English','အင်္ဂလိပ်'],catMy:['Myanmar','မြန်မာ'],newCatPh:['e.g. Curries','ဥပမာ - ဟင်းများ'],addCat:['Add category','အမျိုးအစား ထည့်မည်'],delCat:['Delete','ဖျက်မည်'],catInUse:[n=>n+' dishes: move or delete them first',n=>'ဟင်းလျာ '+n+' ခု ရှိသည် - အရင် ရွှေ့ပါ သို့မဟုတ် ဖျက်ပါ'],
  dishesH:['Dishes','ဟင်းလျာများ'],dEn:['English name','အင်္ဂလိပ် အမည်'],addPhoto:['Add photo','ဓာတ်ပုံ ထည့်မည်'],changePhoto:['Change photo','ဓာတ်ပုံ ပြောင်းမည်'],rmPhoto:['Remove photo','ဓာတ်ပုံ ဖယ်မည်'],del:['Delete dish','ဟင်းလျာ ဖျက်မည်'],sure:['Tap again to delete','ဖျက်ရန် ထပ်နှိပ်ပါ'],needName:['Type a name first.','အမည် အရင် ရိုက်ပါ။'],
- saved:['Your menu is saved on this phone only. Other phones still see the sample menu.','သင့်မီနူးကို ဤဖုန်းတွင်သာ သိမ်းထားသည်။ အခြားဖုန်းများတွင် နမူနာ မီနူးသာ မြင်ရမည်။'],
- resetMenu:['Go back to the sample menu','နမူနာ မီနူးသို့ ပြန်သွားမည်'],resetSure:['Tap again: your menu will be deleted','ထပ်နှိပ်ပါ - သင့်မီနူး ပျက်သွားမည်'],
+ saved:['Your menu is saved on this phone only. Other phones still see the original menu.','သင့်မီနူးကို ဤဖုန်းတွင်သာ သိမ်းထားသည်။ အခြားဖုန်းများတွင် မူလ မီနူးသာ မြင်ရမည်။'],
+ resetMenu:['Go back to the original menu','မူလ မီနူးသို့ ပြန်သွားမည်'],resetSure:['Tap again: your menu will be deleted','ထပ်နှိပ်ပါ - သင့်မီနူး ပျက်သွားမည်'],
  full:['Not enough space on this phone for more photos. Remove a photo or use fewer.','ဓာတ်ပုံအတွက် ဤဖုန်းတွင် နေရာ မလောက်ပါ။ ဓာတ်ပုံ အချို့ ဖယ်ပါ။'],noSave:['This browser can\'t save. Changes last until you close the page.','ဤ browser တွင် သိမ်း၍ မရပါ။ စာမျက်နှာ ပိတ်သည်အထိသာ ရှိမည်။'],
  thDish:['Dish','ဟင်းလျာ'],thCat:['Category','အမျိုးအစား'],thPrice:['Price (Ks)','ဈေး (ကျပ်)'],thOn:['On menu','မီနူးတွင်'],avail:['Available','ရနိုင်သည်'],
  fEn:['New dish (English)','ဟင်းလျာအသစ် (အင်္ဂလိပ်)'],fMy:['Myanmar name','မြန်မာ အမည်'],fAdd:['Add dish','ဟင်းလျာ ထည့်မည်'],priceOf:[s=>'Price of '+s,s=>s+' ဈေး'],
  qSub:['One code per table, printed and stuck on the table. Scanning opens the menu with that table number already set. Tap one to sit the phone at that table.','စားပွဲတစ်လုံးလျှင် ကုဒ်တစ်ခု ရိုက်ထုတ်၍ စားပွဲပေါ်တွင် ကပ်ထားပါ။ စကင်ဖတ်လိုက်လျှင် ထိုစားပွဲ နံပါတ်ဖြင့် မီနူး ပွင့်လာမည်။ တစ်ခုကို နှိပ်၍ စမ်းကြည့်ပါ။'],
  scan:['Scan to order','စကင်ဖတ်ပြီး မှာပါ'],qNote:['These patterns are placeholders. The real app prints codes you can scan.','ဤပုံများသည် နမူနာသာ ဖြစ်သည်။ အစစ်အမှန် App တွင် စကင်ဖတ်နိုင်သော ကုဒ်များ ရိုက်ထုတ်ပေးပါမည်။'],
- foot:['Orders and sales are sample data and start again when you reload. Menu changes (Restaurant screen → Menu) are saved on this phone only.','မှာယူမှုနှင့် ရောင်းအားများမှာ နမူနာ ဒေတာ ဖြစ်ပြီး စာမျက်နှာ ပြန်ဖွင့်လျှင် အစမှ ပြန်စမည်။ မီနူး ပြင်ဆင်မှုများ (ဆိုင် မျက်နှာပြင် → မီနူး) ကို ဤဖုန်းတွင်သာ သိမ်းထားသည်။'],
- restart:['Restart demo','နမူနာ ပြန်စမည်'],cash:['Cash','ငွေသား']};
+ foot:['Preview: orders and sales are examples and start again when you reload. Menu changes are saved on this phone only.','အစမ်းကြည့်ရန် - မှာယူမှုနှင့် ရောင်းအားများမှာ ဥပမာ ဖြစ်ပြီး စာမျက်နှာ ပြန်ဖွင့်လျှင် အစမှ ပြန်စမည်။ မီနူး ပြင်ဆင်မှုများကို ဤဖုန်းတွင်သာ သိမ်းထားသည်။'],
+ restart:['Start over','အစမှ ပြန်စမည်'],cash:['Cash','ငွေသား']};
+const IC_MARK='<svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 11h16v3a8 8 0 0 1-16 0z" fill="#fff"/><path d="M20 12h2a2.5 2.5 0 0 1 0 5h-2.5" stroke="#fff" stroke-width="2" fill="none"/><path d="M9 4c-1 2 1 3 0 5M13 3c-1 2 1 3 0 5" stroke="#d2a46a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
 const IC_PHONE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>';
 const IC_SHOP='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M2.5 10 5 4h14l2.5 6z"/><path d="M10 20v-5h4v5"/></svg>';
 const PAY=[['cash','cash'],['kbz','KBZPay'],['wave','WavePay']];
@@ -313,8 +330,8 @@ function stepper(id){const q=S.cart[id]||0;return q?`<div class="step"><button d
 function header(){
   const lg=`<div class="glang" role="group" aria-label="Language"><button data-act="lang" data-v="my" class="${L()?'on':''}" lang="my">မြန်မာ</button><button data-act="lang" data-v="en" class="${L()?'':'on'}" lang="en">EN</button></div>`;
   const n=newCount();
-  document.getElementById('hdr').innerHTML=`<header><div class="in"><div class="htop"><div><h1>${esc(t('title'))}</h1><p>${esc(t('lead'))}</p></div>${lg}</div>
-  <div class="how"><span><b>1</b>${esc(t('how1'))}</span><span><b>2</b>${esc(t('how2'))}</span><span><b>3</b>${esc(t('how3'))}</span></div></div></header>`;
+  document.getElementById('hdr').innerHTML=`<header class="appbar"><div class="in"><div class="brand"><span class="mark">${IC_MARK}</span><span><b>${esc(t('app'))}</b><small>${esc(t('tag'))}</small></span></div>${lg}</div></header>`;
+  document.getElementById('capC').textContent=t('capC');document.getElementById('capS').textContent=t('capS');
   document.getElementById("views").innerHTML=`<button data-act="view" data-v="customer" class="${S.view==='customer'?'on':''}" aria-pressed="${S.view==='customer'}">${IC_PHONE}${esc(t('vCust'))}</button><button data-act="view" data-v="staff" class="${S.view==='staff'?'on':''}" aria-pressed="${S.view==='staff'}">${IC_SHOP}${esc(t('vStaff'))}${n?`<span class="cnt">${n}</span>`:''}</button>`;
   document.getElementById('foot2').innerHTML=`${esc(t('foot'))}<br><button class="reset" data-act="reset">${esc(t('restart'))}</button>`;
 }
